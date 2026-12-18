@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A beginner-friendly browser OCR application powered by Tesseract.js."
+    />
+    <title>TextLens | Browser OCR Demo</title>
+
+    <!--
+      Tesseract.js is loaded from a CDN. The defer attribute tells the browser
+      to download the library while parsing the page, but wait to execute it
+      until after the HTML has been read.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Tesseract.js demonstration</p>
+        <h1 id="page-title">TextLens</h1>
+        <p class="subtitle">
+          Extract readable text from an image directly in your browser.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="upload-heading">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">Step 1</p>
+            <h2 id="upload-heading">Choose an image</h2>
+          </div>
+          <span class="badge">Private in-browser processing</span>
+        </div>
+
+        <!--
+          The label acts as a large, keyboard-accessible upload area. Clicking
+          it opens the hidden file input. The accept attribute filters the file
+          picker so users are encouraged to select image files.
+        -->
+        <label class="upload-zone" for="image-input" id="upload-zone">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span class="upload-title">Upload an image</span>
+          <span class="upload-help">PNG, JPG, GIF, or WebP · up to 10 MB</span>
+        </label>
+        <input id="image-input" type="file" accept="image/*" hidden />
+
+        <div class="preview-area" id="preview-area" hidden>
+          <img id="image-preview" alt="Selected image preview" />
+          <div class="file-details">
+            <p class="file-name" id="file-name"></p>
+            <button class="text-button" id="remove-button" type="button">
+              Remove image
+            </button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label for="language-select">Recognition language</label>
+          <select id="language-select">
+            <option value="eng">English</option>
+            <option value="spa">Spanish</option>
+            <option value="fra">French</option>
+            <option value="deu">German</option>
+          </select>
+          <button class="primary-button" id="extract-button" type="button" disabled>
+            Extract text
+          </button>
+        </div>
+
+        <div class="status-box" id="status-box" role="status" aria-live="polite">
+          Upload an image to begin.
+        </div>
+
+        <!-- The progress bar is updated from Tesseract's logger callback. -->
+        <div class="progress-wrapper" id="progress-wrapper" hidden>
+          <div class="progress-track">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <span id="progress-text">0%</span>
+        </div>
+      </section>
+
+      <section class="card results-card" aria-labelledby="results-heading">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">Step 2</p>
+            <h2 id="results-heading">Recognized text</h2>
+          </div>
+          <button class="secondary-button" id="copy-button" type="button" disabled>
+            Copy text
+          </button>
+        </div>
+
+        <!--
+          A textarea is used instead of a paragraph because users can edit,
+          select, and copy the OCR result. It also remains accessible to users
+          who navigate with a keyboard or screen reader.
+        -->
+        <textarea
+          id="result-text"
+          rows="10"
+          placeholder="Your extracted text will appear here..."
+          aria-label="Recognized text"
+        ></textarea>
+        <p class="character-count" id="character-count">0 characters</p>
+      </section>
+
+      <footer>
+        <p>Built with HTML, CSS, JavaScript, and Tesseract.js.</p>
+      </footer>
+    </main>
+  </body>
+</html>
